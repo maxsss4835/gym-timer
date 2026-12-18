@@ -8,7 +8,7 @@
 </head>
 <body><main class="app">
 <header class="topbar"><div class="brand"><span class="brand-mark">G</span><div><strong>GYM TIMER</strong><small>Тренуйся у своєму темпі</small></div></div><button class="icon-btn" id="shareBtn" aria-label="Поділитися планом">↗</button></header>
-<nav class="tabs"><button class="tab active" data-tab="timer">Тренування</button><button class="tab" data-tab="plan">Мої програми</button></nav>
+<nav class="tabs"><button class="tab active" data-tab="timer">Тренування</button><button class="tab" data-tab="plan">Мої програми</button><button class="tab" data-tab="history">Історія</button></nav>
 
 <section id="timerView" class="view">
  <div class="section-heading"><div><p class="eyebrow">ОБРАНА ПРОГРАМА</p><h1 id="activeWorkoutName">День A</h1></div><button class="pill pill-button" id="changeWorkout">Змінити</button></div>
@@ -22,9 +22,23 @@
   <div class="card-title"><div><p class="eyebrow">ПЛАН ТРЕНУВАННЯ</p><h2>Вправи та прогрес</h2></div><span id="setProgress" class="progress-count">0 / 0</span></div>
   <div id="setsList" class="sets-list"></div>
   <div class="active-exercise" id="activeExercisePanel"></div>
-  <button class="btn btn-outline full" id="completeSet">✓ Підхід виконано</button>
+  <button class="btn btn-outline full" id="completeSet">✓ Підхід виконано</button><button class="btn btn-quiet full new-session-btn hidden" id="startNewWorkout">＋ Почати нове тренування</button>
  </div>
  <div class="bottom-note">Без звуку · Таймер перерахує час після повернення у застосунок</div>
+</section>
+
+<section id="historyView" class="view hidden">
+ <div class="section-heading"><div><p class="eyebrow">ТВОЯ ДИНАМІКА</p><h1>Історія</h1></div></div>
+ <div id="historyStats" class="history-stats"></div>
+ <div class="history-chart-card">
+  <div class="history-chart-head"><div><p class="eyebrow">ПРОГРЕС РОБОЧОЇ ВАГИ</p><h2>Вага у часі</h2></div></div>
+  <label class="history-label" for="historyExercise">Вправа</label><select id="historyExercise" class="input"></select>
+  <div id="historyRange" class="history-range" data-range="week"><button data-range="week" class="selected">7 днів</button><button data-range="month">30 днів</button></div>
+  <div id="weightChart" class="weight-chart"></div>
+  <p class="chart-footnote">Показує найбільшу робочу вагу, записану для вправи за кожен день.</p>
+ </div>
+ <div class="history-list-wrap"><div class="history-list-heading"><h2>Тренування</h2><span>Останні 30</span></div><div id="historySessions" class="history-sessions"></div></div>
+ <p class="share-hint">Історія зберігається локально на цьому телефоні. Записи починаються після оновлення застосунку.</p>
 </section>
 
 <section id="planView" class="view hidden">

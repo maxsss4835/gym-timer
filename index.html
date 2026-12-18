@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Простий таймер відпочинку та планувальник тренувань у залі.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>GYM TIMER</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">G</span><div><strong>GYM TIMER</strong><small>Тренуйся у своєму темпі</small></div></div>
+      <button class="icon-btn" id="shareBtn" aria-label="Поділитися тренуванням" title="Поділитися">↗</button>
+    </header>
+
+    <nav class="tabs" aria-label="Розділи">
+      <button class="tab active" data-tab="timer">Тренування</button>
+      <button class="tab" data-tab="plan">Мій план</button>
+    </nav>
+
+    <section id="timerView" class="view">
+      <div class="section-heading"><div><p class="eyebrow">ПОТОЧНА ВПРАВА</p><h1 id="exerciseTitle">Обери вправу</h1></div><span class="pill" id="exercisePosition">—</span></div>
+      <div class="timer-card">
+        <div class="timer-meta"><span id="timerLabel">ВІДПОЧИНОК</span><span id="timerStatus" class="status">ГОТОВИЙ</span></div>
+        <div class="clock" id="clock">01:00</div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div class="timer-actions">
+          <button class="btn btn-primary" id="startRest">Почати відпочинок · 60 с</button>
+          <button class="btn btn-quiet" id="skipRest">Пропустити</button>
+        </div>
+        <div class="timer-presets">
+          <button class="preset" data-seconds="30">30 с</button>
+          <button class="preset" data-seconds="45">45 с</button>
+          <button class="preset selected" data-seconds="60">60 с</button>
+        </div>
+      </div>
+
+      <div class="workout-card">
+        <div class="card-title"><div><p class="eyebrow">ПРОГРЕС</p><h2>Підходи</h2></div><span id="setProgress" class="progress-count">0 / 0</span></div>
+        <div id="setsList" class="sets-list"><p class="empty">Додай вправи у вкладці «Мій план».</p></div>
+        <button class="btn btn-outline full" id="completeSet" disabled>✓  Підхід виконано</button>
+      </div>
+      <div class="bottom-note">Без звукових сигналів · Вібрацію можна ввімкнути в налаштуваннях</div>
+    </section>
+
+    <section id="planView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">ТВОЯ ПРОГРАМА</p><h1>Мій план</h1></div><button class="small-action" id="resetWorkout">Скинути прогрес</button></div>
+      <div class="plan-tools">
+        <label class="field-label" for="workoutName">Назва тренування</label>
+        <input id="workoutName" class="input" maxlength="40" placeholder="Наприклад, Ноги та сідниці">
+      </div>
+      <div id="exerciseEditor" class="exercise-editor"></div>
+      <button class="btn btn-outline full add-exercise" id="addExercise">＋ Додати вправу</button>
+      <div class="settings-card">
+        <div><strong>Вібрація</strong><small>Короткий сигнал після завершення відпочинку</small></div>
+        <label class="switch"><input type="checkbox" id="vibrationToggle"><span></span></label>
+      </div>
+      <button class="btn btn-primary full" id="backToWorkout">Почати тренування</button>
+      <p class="share-hint">Щоб передати план дівчині, натисни ↗ угорі. Вона зможе відкрити його на своєму телефоні.</p>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

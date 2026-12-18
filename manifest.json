@@ -1,0 +1,18 @@
+{
+  "name": "GYM TIMER",
+  "short_name": "Gym Timer",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "description": "Таймер відпочинку та планувальник тренувань",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

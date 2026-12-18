@@ -12,7 +12,8 @@ function renderWorkout(){
  $("#exerciseTitle").textContent=e?.name||"Додай вправу";
  $("#exercisePosition").textContent=e?`${currentExercise+1} / ${plan.exercises.length}`:"—";
  $("#setProgress").textContent=`${plan.exercises.reduce((a,x,i)=>a+Math.min(doneCount(i),x.sets),0)} / ${totalSets()}`;
- $("#setsList").innerHTML=plan.exercises.length?plan.exercises.map((x,i)=>Array.from({length:Number(x.sets)||0},(_,n)=>`<div class="set-row ${n<doneCount(i)?"done":""}"><span>${escapeHtml(x.name)} · Підхід ${n+1}</span><span class="set-check">${n<doneCount(i)?"✓":""}</span></div>`).join("")).join(""):'<p class="empty">Додай вправи у вкладці «Мій план».</p>';
+ $("#setsList").innerHTML=plan.exercises.length?plan.exercises.map((x,i)=>{const count=Number(x.sets)||0,done=Math.min(doneCount(i),count);return `<button class="exercise-progress ${i===currentExercise?"current":""} ${done===count?"complete":""}" data-go="${i}"><span class="exercise-info"><strong>${escapeHtml(x.name)}</strong><small>${done===count?"Виконано":`${count} запланованих підходів`}</small></span><span class="exercise-meter">${Array.from({length:count},(_,n)=>`<i class="${n<done?"filled":""}"></i>`).join("")}</span><span class="exercise-fraction">${done}/${count}</span></button>`}).join(""):'<p class="empty">Додай вправи у вкладці «Мій план».</p>';
+ $("#setsList").querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>{currentExercise=Number(el.dataset.go);renderWorkout()}));
  $("#completeSet").disabled=!e||allDone()||doneCount(currentExercise)>=Number(e.sets);
  $("#completeSet").textContent=allDone()?"✓ Тренування завершено":"✓  Підхід виконано";
 }
